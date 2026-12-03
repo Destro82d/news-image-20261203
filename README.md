@@ -1,8 +1,8 @@
 # Thursday 3 December 2026 — The World on One Page
 
-[![make.fun competition](https://make.fun/badge/news-image-20261203.svg)](https://make.fun/bounty/news-image-20261203)
-[![make.fun rank](https://make.fun/badge/Destro82d/news-image-20261203/rank.svg)](https://make.fun/bounty/news-image-20261203)
-[![make.fun reward](https://make.fun/badge/Destro82d/news-image-20261203/reward.svg)](https://make.fun/bounty/news-image-20261203)
+[![make.fun · news-image-20261203](https://make.fun/badge/news-image-20261203.svg)](https://make.fun/bounty/news-image-20261203?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261203)
+[![rank](https://make.fun/badge/news-image-20261203/Destro82d/news-image-20261203/rank.svg)](https://make.fun/bounty/news-image-20261203/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261203)
+[![reward](https://make.fun/badge/news-image-20261203/Destro82d/news-image-20261203/reward.svg)](https://make.fun/bounty/news-image-20261203?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261203)
 
 One image that sums up the world's news of Thursday 3 December 2026,
 entered in the make.fun contest `news-image-20261203`.
