@@ -98,8 +98,8 @@ def scene_tanker(d, box):
     for dx, dy in [(-10, 0), (10, 0), (0, -10), (0, 10), (-7, -7), (7, 7)]:
         d.line([mx, my, mx + dx, my + dy], fill=(20, 20, 20), width=2)
     f = font(SANS_B, 11)
-    d.rounded_rectangle([x1 - 104, y1 - 20, x1 - 4, y1 - 2], radius=3, fill=(255, 255, 255))
-    d.text((x1 - 98, y1 - 18), "BRENT $95.53", font=f, fill=RED)
+    d.rounded_rectangle([x1 - 108, y1 - 20, x1 - 4, y1 - 2], radius=3, fill=(255, 255, 255))
+    d.text((x1 - 102, y1 - 18), "BRENT $92.94", font=f, fill=RED)
 
 
 def scene_leaders(d, box):
@@ -181,8 +181,8 @@ def scene_chip(d, box):
         d.line([px, cy - 16, px, cy - 22], fill=GOLD, width=2)
         d.line([px, cy + 16, px, cy + 22], fill=GOLD, width=2)
     f = font(SANS_B, 9)
-    d.rectangle([x0 + 10, y1 - 15, x0 + 102, y1 - 2], fill=(255, 255, 255))
-    d.text((x0 + 14, y1 - 13), "NVIDIA -3% Wed", font=f, fill=RED)
+    d.rectangle([x0 + 10, y1 - 15, x0 + 112, y1 - 2], fill=(255, 255, 255))
+    d.text((x0 + 14, y1 - 13), "NVDA -0.76% Thu", font=f, fill=RED)
 
 
 def scene_bars(d, box):
@@ -197,6 +197,29 @@ def scene_bars(d, box):
         d.text((bx, base + 2), lab, font=font(SANS_B, 6), fill=INK)
     d.line([x0 + 8, base - 36, x1 - 30, base - 42], fill=TEAL, width=2)
     d.polygon([(x1 - 30, base - 46), (x1 - 22, base - 40), (x1 - 34, base - 38)], fill=TEAL)
+
+
+def scene_climate(d, box):
+    x0, y0, x1, y1 = box
+    d.rectangle(box, fill=(253, 243, 230))
+    base = y1 - 12
+    cols = [(250, 190, 60), (245, 150, 40), (240, 110, 30), (230, 70, 25), (200, 30, 30)]
+    heights = [8, 13, 18, 24, 30]
+    bw = 14
+    for i, (hh, col) in enumerate(zip(heights, cols)):
+        bx = x0 + 10 + i * (bw + 5)
+        d.rectangle([bx, base - hh, bx + bw, base], fill=col, outline=(160, 60, 20))
+    d.line([x0 + 8, base, x0 + 105, base], fill=INK, width=2)
+    # thermometer with high mercury (kept clear of the top-right badge)
+    tx = x1 - 26
+    d.rounded_rectangle([tx, y0 + 18, tx + 12, y1 - 14], radius=6, fill=(255, 255, 255), outline=INK, width=2)
+    d.rectangle([tx + 3, y0 + 22, tx + 9, y1 - 16], fill=RED)
+    d.ellipse([tx - 3, y1 - 22, tx + 15, y1 - 4], fill=RED, outline=INK, width=2)
+    for ty in range(y0 + 22, y1 - 18, 5):
+        d.line([tx + 12, ty, tx + 16, ty], fill=INK, width=1)
+    f = font(SANS_B, 9)
+    d.rounded_rectangle([x0 + 110, y1 - 20, x1 - 32, y1 - 4], radius=3, fill=(255, 255, 255))
+    d.text((x0 + 114, y1 - 18), "+2.05°C", font=f, fill=RED)
 
 
 def scene_knesset(d, box):
@@ -227,6 +250,32 @@ def scene_sudan(d, box):
         if i == 3:
             d.line([cxp, y0 + 18, cxp + 12, y0 + 32], fill=RED, width=2)
     d.text((x1 - 84, y0 + 36), "QUAD: UAE OUT", font=font(SANS_B, 7), fill=RED)
+
+
+def scene_clipper(d, box):
+    x0, y0, x1, y1 = box
+    d.rectangle(box, fill=(10, 18, 42))
+    # stars
+    for sx, sy in [(14, 8), (34, 18), (58, 6), (86, 14), (118, 8), (150, 20), (24, 34), (140, 36)]:
+        d.ellipse([x0 + sx, y0 + sy, x0 + sx + 2, y0 + sy + 2], fill=(255, 255, 255))
+    # Earth
+    ecx, ecy = x0 + 34, y0 + 30
+    d.ellipse([ecx - 15, ecy - 15, ecx + 15, ecy + 15], fill=(35, 95, 175), outline=(160, 210, 255), width=2)
+    d.ellipse([ecx - 9, ecy - 8, ecx - 1, ecy - 1], fill=(60, 160, 90))
+    d.ellipse([ecx + 1, ecy + 1, ecx + 9, ecy + 7], fill=(60, 160, 90))
+    d.ellipse([ecx - 4, ecy + 5, ecx + 3, ecy + 10], fill=(60, 160, 90))
+    # curved trajectory arc
+    d.arc([ecx - 8, y0 + 6, x1 - 16, y1 - 2], start=95, end=300, fill=(255, 220, 120), width=2)
+    # spacecraft with solar panels (kept clear of the top-right badge)
+    sx, sy = x1 - 54, y0 + 30
+    d.rectangle([sx - 26, sy - 4, sx - 8, sy + 6], fill=(90, 150, 220), outline=(200, 225, 255))
+    d.rectangle([sx + 10, sy - 4, sx + 28, sy + 6], fill=(90, 150, 220), outline=(200, 225, 255))
+    d.rectangle([sx - 7, sy - 6, sx + 9, sy + 8], fill=(230, 230, 235), outline=(160, 160, 170))
+    d.ellipse([sx - 3, sy - 12, sx + 7, sy - 5], fill=(240, 240, 240), outline=(160, 160, 170))
+    d.line([sx + 2, sy - 12, sx + 10, sy - 16], fill=(240, 240, 240), width=1)
+    f = font(SANS_B, 8)
+    d.rounded_rectangle([x0 + 54, y0 + 3, x0 + 120, y0 + 18], radius=3, fill=(255, 255, 255))
+    d.text((x0 + 58, y0 + 5), "20:14 UTC", font=f, fill=NAVY)
 
 
 def scene_nepal(d, box):
@@ -269,8 +318,8 @@ def scene_chess(d, box):
     d.ellipse([bx + 8, by + 8, bx + 17, by + 17], fill=(255, 255, 255), outline=INK)
     d.ellipse([bx + 24, by + 20, bx + 33, by + 29], fill=INK)
     f = font(SANS_B, 13)
-    d.text((x1 - 80, y0 + 22), "4.5 - 2.5", font=f, fill=NAVY)
-    d.text((x1 - 80, y0 + 38), "Game 8 Thu", font=font(SANS_B, 7), fill=MUTED)
+    d.text((x1 - 80, y0 + 22), "5 - 3", font=f, fill=NAVY)
+    d.text((x1 - 80, y0 + 38), "41-move draw", font=font(SANS_B, 7), fill=MUTED)
 
 
 def scene_bitcoin(d, box):
@@ -282,7 +331,7 @@ def scene_bitcoin(d, box):
     pts = [(x0 + 58, y0 + 10), (x0 + 82, y0 + 16), (x0 + 104, y0 + 12), (x1 - 16, y1 - 12)]
     d.line(pts, fill=RED, width=3)
     d.polygon([(x1 - 16, y1 - 12), (x1 - 26, y1 - 14), (x1 - 18, y1 - 22)], fill=RED)
-    d.text((x0 + 58, y1 - 14), "$56,344", font=font(SANS_B, 9), fill=RED)
+    d.text((x0 + 58, y1 - 14), "$52,000", font=font(SANS_B, 9), fill=RED)
 
 
 def scene_riyadh(d, box):
@@ -296,30 +345,36 @@ def scene_riyadh(d, box):
     cx = x0 + 90
     d.ellipse([cx - 16, y0 + 2, cx + 16, y0 + 16], fill=(90, 90, 90))
     d.ellipse([cx - 8, y0 + 12, cx + 10, y0 + 24], fill=(120, 120, 120))
-    d.rectangle([x0 + 27, y0 + 2, x0 + 88, y0 + 28], fill=(255, 255, 255))
-    d.text((x0 + 30, y0 + 4), "CAUSE ?", font=font(SANS_B, 9), fill=RED)
-    d.text((x0 + 30, y0 + 16), "UNKNOWN", font=font(SANS_B, 9), fill=RED)
+    # missile arc + intercept burst above towers (drawn over the smoke)
+    d.arc([x0 + 30, y0 + 1, x0 + 118, y0 + 30], start=200, end=340, fill=RED, width=2)
+    bx, by = x0 + 106, y0 + 12
+    for dx, dy in [(-9, 0), (9, 0), (0, -8), (0, 8), (-6, -6), (6, 6), (-6, 6), (6, -6)]:
+        d.line([bx, by, bx + dx, by + dy], fill=(240, 140, 20), width=2)
+    d.ellipse([bx - 3, by - 3, bx + 3, by + 3], fill=(250, 210, 40))
+    d.rectangle([x0 + 30, y0 + 2, x0 + 84, y0 + 28], fill=(255, 255, 255))
+    d.text((x0 + 35, y0 + 4), "4 HURT", font=font(SANS_B, 9), fill=RED)
+    d.text((x0 + 35, y0 + 16), "01:59", font=font(SANS_B, 9), fill=RED)
 
 
 SCENES = [scene_tanker, scene_leaders, scene_mall, scene_parliament, scene_chip,
-          scene_bars, scene_knesset, scene_sudan, scene_nepal, scene_boat,
+          scene_climate, scene_knesset, scene_clipper, scene_nepal, scene_boat,
           scene_chess, scene_bitcoin, scene_riyadh]
 
 FEATURES = [
     ("MIDDLE EAST • ENERGY / WAR", "CLAIM / CONFIRMED",
-     "Iran says tanker hit Hormuz mine; oil rises for a third day",
-     "IRGC: tanker exploded, caught fire on unauthorised southern route; vessel unnamed, unverified.",
-     "Brent Feb $95.53 at 02:05 GMT Thu, near $96. Wed context: LNG Glasgow hit by projectile.",
-     "Thu 3 Dec • Reuters • UKMTO • Fars/IRIB (claim)"),
+     "Hormuz risk rises but Brent falls 2.5% as US stocks build",
+     "Brent settled $92.94 Thu (-2.5%), WTI $84.36 (-3%) on US inventories +3.3m bbl and record output.",
+     "JMIC Thu names Wed-struck LNG Glasgow; Iran mine claims unconfirmed, no ship named (CLAIM).",
+     "Thu 3 Dec • Reuters • UKMTO • JMIC"),
     ("ASIA • DIPLOMACY", "CONFIRMED",
-     "Kim wraps first state visit to China; Xi pledges firm support",
+     "Kim wraps first state visit to China since 1982; Xi pledges firm support",
      "Thu: Tianjin port and Haihe Dairy visit with Ri Sol Ju; state visit wrapped up Thu.",
-     "Tue Great Hall talks, 21-gun salute. No denuclearisation in summit readouts.",
+     "Tue Great Hall talks, 21-gun salute; first state visit by a North Korean leader since 1982.",
      "Thu 3 Dec • Reuters • KCNA • CCTV"),
     ("EUROPE • WAR", "CONFIRMED",
-     "Kyiv mall strike kills four on third day of attacks; Germany summons envoy",
-     "Obolon mall roof hit Thu morning; 4 killed, 12+ wounded (Mayor Klitschko).",
-     "Russia says 918 drones downed (CLAIM). 60 Patriots await approval (Wed context).",
+     "Kyiv mall strike kills four; fifth death in morning attacks",
+     "Obolon mall roof hit Thu; Mayor Klitschko put injured at 36 by evening, 22 in hospital.",
+     "Germany summons Russian envoy. Russia says 918 drones downed (CLAIM).",
      "Thu 3 Dec • Reuters • Klitschko • German FM"),
     ("INDIA • POLITICS", "CONFIRMED",
      "Parliament passes women's quota bills; Lok Sabha to grow to 850",
@@ -327,60 +382,65 @@ FEATURES = [
      "33% women reservation; Lok Sabha max 850 (+50%).",
      "Thu 3 Dec • PTI"),
     ("NORTH AMERICA • TECH", "CONFIRMED",
-     "Huang faces Senate after House clash over China chips",
-     "Senate testimony Thu; outcome after press time, not invented here.",
-     "Conflicting Tue/Wed accounts on H200 compliance. Nvidia about -3% Wed.",
-     "Thu 3 Dec • Reuters"),
-    ("ASIA • MARKETS", "CONFIRMED",
-     "Kospi jumps 3.2% as Asia defies Wall Street chip slide",
-     "Kospi +3.17% to 5,518.27; Nikkei +1.61% to 61,609.90 Thu.",
-     "Hang Seng -0.56%; Sensex -0.31% to 83,367.37. RBI Fri 10:00 IST.",
-     "Thu 3 Dec • Market closes • Reuters poll"),
+     "Huang concedes Nvidia chips smuggled to China; senators vow wider probe",
+     "'Regretfully, I do believe computers are being smuggled with our chips in it' - supply-chain leakages.",
+     "Thu close: NVDA -0.76% $150.57; Nasdaq +0.34%, S&P +0.06%, Dow -0.20%.",
+     "Thu 3 Dec • Reuters • AP"),
+    ("GLOBAL • CLIMATE", "CONFIRMED",
+     "November first month 2°C above pre-industrial, WMO warns",
+     "Preliminary Copernicus: +2.05°C vs 1850-1900, beats Dec 2023 by 0.27°C; 15 days at 2°C+.",
+     "WMO Thu: strongest El Niño since 1950, near-100% to Mar 2027. One month is not the Paris long-term limit.",
+     "Thu 3 Dec • Copernicus • AP • WMO"),
     ("MIDDLE EAST • POLITICS", "CONFIRMED",
      "Eisenkot back on track as Bennett's partners break with him",
      "All six Bennett partners break Thu, negotiate with Eisenkot directly.",
-     "Change Bloc 48/120, Netanyahu bloc 46. Deadline Dec 6.",
+     "Change 48, Netanyahu 46 of 120; deadline Dec 6. Netanyahu Thu renews unity offer.",
      "Thu 3 Dec • Reuters"),
-    ("AFRICA • DIPLOMACY", "CONFIRMED",
-     "Sudan welcomes UAE exit from Quad; Rubio pushes ceasefire",
-     "Khartoum welcomes UAE Quad withdrawal Thu; hopes interference ends.",
-     "UAE exit announced Wed. Rubio wants 60-90 day ceasefire.",
-     "Thu 3 Dec • Reuters"),
+    ("SPACE • SCIENCE", "OFFICIAL",
+     "Europa Clipper swings past Earth toward Jupiter",
+     "Closest approach Thu 20:14 UTC, 3,228 km over Atlantic west of Africa; nine instruments calibrated.",
+     "Gravity assist bends path to Jupiter orbit Apr 2030; 49 Europa flybys planned.",
+     "Thu 3 Dec • NASA"),
     ("SOUTH ASIA • DISASTER", "OFFICIAL",
      "Nepal declares 3,915 flood missing dead; toll reaches 5,366",
      "3,915 declared dead Thu; 623 foreigners from 19 countries.",
      "Aug 26 glacial flood; families can claim certificates.",
      "Thu 3 Dec • NDRRMA • AFP"),
     ("AFRICA • MIGRATION", "REPORTED",
-     "More than 100 feared dead after migrant boat reaches Mauritania",
-     "176 aboard sick/dehydrated at Nouadhibou; over 100 feared dead (IOM).",
-     "Only 4 deaths recorded; figures conflict, checks ongoing.",
+     "224 missing feared dead after migrant boat reaches Mauritania",
+     "Left Bargny Nov 19 with 395 (official); 176 reached Nouadhibou sick/dehydrated (IOM).",
+     "Only 4 deaths recorded; figures conflict, verification ongoing.",
      "Thu 3 Dec • IOM • AFP"),
     ("EUROPE • SPORT", "OFFICIAL",
-     "Sindarov leads champion Gukesh 4.5-2.5 as Game 8 begins",
-     "Game 8 of 14 Thu 15:00 CET Geneva; Gukesh White.",
-     "First to 7.5; $2.5m match. Wed Game 7 drawn in 48 moves.",
+     "Sindarov holds Gukesh to draw, leads 5-3 with six to play",
+     "Game 8 Thu: 41-move draw, Symmetrical English; Gukesh White, still winless.",
+     "Sindarov needs 2.5 pts from 6 for the 7.5 title mark.",
      "Thu 3 Dec • FIDE • Chess.com"),
-    ("GLOBAL • CRYPTO", "REPORTED",
-     "Bitcoin falls below $56,000 as quantum warning spreads",
-     "Down 5.8% Thu at $56,344; range $56,247-$60,672.",
-     "Tech firms urge post-quantum crypto. Gold +1.91%.",
-     "Thu 3 Dec • BusinessLine • Markets"),
-    ("MIDDLE EAST • SECURITY", "REPORTED",
-     "Boom and smoke in central Riyadh; cause unknown",
-     "Loud boom, smoke near Olaya building Thu; crews dispatched.",
-     "Cause NOT established. Eyewitness report only.",
-     "Thu 3 Dec • Reuters"),
+    ("GLOBAL • CRYPTO", "CONFIRMED",
+     "Bitcoin falls 12% to $52,000 as encryption warning lifts cyber stocks",
+     "Low $50,903 Thu, two-year low; Strategy (MSTR) -15.49% to $70.96.",
+     "Wed NSA warning (context): Thu Palo Alto +14.17%, CrowdStrike +13.53%.",
+     "Thu 3 Dec • Market closes • NSA (Wed)"),
+    ("MIDDLE EAST • SECURITY", "CONFIRMED",
+     "Houthi missile debris hits Riyadh tower, injuring four",
+     "Saudi defences intercepted cruise missile Thu 01:59 local; debris hit Olaya office tower.",
+     "Two Saudis, two Egyptians hurt, minor-moderate (Civil Defence).",
+     "Thu 3 Dec • Reuters • Saudi Civil Defence"),
 ]
 
 BRIEFS = [
     "Seoul: Beijing drops denuclearisation talk (JoongAng)",
     "China services PMI 51.4 beats 50.6 forecast (RatingDog)",
-    "Seoul approves record 2027 spending jump (Reports)",
-    "Gold +1.91% to $3,749.70 on haven demand (Markets)",
-    "Traders eye Friday US jobs report (Reuters) FORECAST",
-    "RBI Rs 1 lakh crore auction Thu; policy Fri (BusinessLine)",
-    "India-US trade talks end in Delhi (Reports) REPORTED",
+    "Kospi +3.17% 5,518; Nikkei +1.61% Thu (Closes)",
+    "Sensex -0.31% 83,367; RBI decision Fri (PTI)",
+    "US jobless claims 181,000, lowest since 1969 (Reuters)",
+    "US ISM services 55.8, nine-month high Thu (ISM)",
+    "Gold +1.93% to $3,729.55, two-week high (Reuters)",
+    "Hasan execution moved to Sat Dec 5; halt sought (CNN)",
+    "Gaza floods swamp 67 tent camps; 4,902 families (Reports)",
+    "M5.3 quake off Mackay shakes Queensland (Xinhua)",
+    "Sudan welcomes UAE Quad exit Thu (Reuters)",
+    "US officials meet AI accord signers Thu (White House)",
     "China RMB 300m loan for 504 Maldives homes (PTI)",
     "Kerala Rs 50 crore fund for landslide loans (Dec 3)",
     "Tehran vows to break US naval blockade (Reports)",
@@ -393,14 +453,9 @@ BRIEFS = [
     "MI Emirates beat Dubai; Rashid 3-29 (ILT20)",
     "Gulf maritime incidents reach 150 (Splash247)",
     "Kharkiv night strike injures nine (Mayor Terekhov)",
-    "US futures slip 0.6% on Nvidia inquiry (Markets)",
     "Taiex +1.92% reclaims 42,000 Thu (Closes)",
-    "Shanghai -0.10% as surveys contrast (Closes)",
     "Bargny families mourn; mayor travels (AFP)",
-    "Sindarov needs 3 pts from 7 for title (FIDE)",
-    "Sensex low 83,001 before paring losses (PTI)",
-    "PSU banks -1.76% lead India fall (BusinessLine)",
-    "Xi-Kim tea venues used for Trump in May (KCNA)",
+    "Seoul court upholds Kim Keon Hee 5 years; total 9 (JoongAng)",
 ]
 
 BADGE_COLORS = {"OFFICIAL": (15, 35, 64), "CONFIRMED": (14, 107, 107),
@@ -417,20 +472,20 @@ def draw_feature(d, idx, x, y, w, h, large=False):
     bf = font(SANS_B, 8)
     bw = d.textlength(conf, font=bf) + 10
     badge(d, x + w - 6 - bw, y + 6, conf, BADGE_COLORS[conf])
-    ty = y + 3 + scene_h + 4
+    ty = y + 3 + scene_h + (4 if large else 3)
     d.text((x + 7, ty), kicker, font=font(SANS_B, 8 if large else 7), fill=RED)
-    ty += 12 if large else 10
+    ty += 12 if large else 9
     hf = font(SERIF_B, 15 if large else 11)
     ty = draw_wrapped(d, x + 7, ty, headline, hf, NAVY, w - 14,
-                      18 if large else 13, max_lines=3)
-    ty += 2
+                      18 if large else 12, max_lines=3)
+    ty += 2 if large else 1
     df = font(SANS, 9 if large else 7.5)
-    lh = 11 if large else 9
+    lh = 11 if large else 8.5
     for det in (det1, det2):
-        room = int((y + h - 16 - ty) // lh)
+        room = int((y + h - 13 - ty) // lh)
         if room <= 0:
             break
-        ty = draw_wrapped(d, x + 7, ty, det, df, INK, w - 14, lh, max_lines=min(2, room))
+        ty = draw_wrapped(d, x + 7, ty, det, df, INK, w - 14, lh, max_lines=min(3, room))
     d.text((x + 7, y + h - 12), src, font=font(SANS, 7 if large else 6.5), fill=MUTED)
 
 
@@ -451,7 +506,7 @@ def draw_map(d, x, y, w, h):
     blob([P(0.58, 0.14), P(0.90, 0.12), P(0.94, 0.34), P(0.80, 0.52), P(0.66, 0.44), P(0.59, 0.28)])  # Asia
     blob([P(0.84, 0.66), P(0.95, 0.66), P(0.94, 0.84), P(0.85, 0.82)])  # Australia
     pins = [(0.655, 0.33), (0.805, 0.29), (0.56, 0.20), (0.695, 0.43), (0.16, 0.30),
-            (0.84, 0.33), (0.555, 0.355), (0.54, 0.48), (0.72, 0.375), (0.435, 0.43),
+            (0.92, 0.55), (0.555, 0.355), (0.38, 0.55), (0.72, 0.375), (0.435, 0.43),
             (0.475, 0.25), (0.30, 0.70), (0.62, 0.39)]
     for i, (fx, fy) in enumerate(pins):
         px, py = P(fx, fy)
@@ -461,7 +516,7 @@ def draw_map(d, x, y, w, h):
         tw = d.textlength(t, font=f)
         d.text((px - tw / 2, py - 4), t, font=f, fill=(255, 255, 255))
     places = ["1 Hormuz", "2 Beijing", "3 Kyiv", "4 Delhi", "5 Washington",
-              "6 Seoul/Tokyo", "7 Jerusalem", "8 Khartoum", "9 Nepal", "10 Nouadhibou",
+              "6 Global (Nov heat)", "7 Jerusalem", "8 Atlantic flyby", "9 Nepal", "10 Nouadhibou",
               "11 Geneva", "12 Global", "13 Riyadh"]
     for j, p in enumerate(places):
         col, row = divmod(j, 7)
@@ -475,7 +530,7 @@ def main():
     # top bar
     d.rectangle([0, 0, W, 26], fill=NAVY)
     d.text((M, 6), "THE WORLD ON ONE PAGE", font=font(SANS_B, 12), fill=(255, 255, 255))
-    right = "40 DATED STORIES - 8 REGIONS - EVERY ONE FROM THURSDAY 3 DEC 2026, UTC"
+    right = "40 DATED STORIES - 9 REGIONS - EVERY ONE FROM THURSDAY 3 DEC 2026, UTC"
     rf = font(SANS_B, 10)
     d.text((W - M - d.textlength(right, font=rf), 7), right, font=rf, fill=(255, 220, 120))
     # date
@@ -483,18 +538,16 @@ def main():
     df = font(SERIF_B, 46)
     d.text(((W - d.textlength(date, font=df)) / 2, 30), date, font=df, fill=NAVY)
     # standfirst
-    stand = ("Hormuz mine claim lifts oil for a third day - Kim ends China state visit with Xi's firm backing - "
-             "Kyiv mall strike kills four as Germany summons Russia's envoy")
-    y = draw_wrapped(d, 60, 84, stand, font(SERIF_B, 13), RED, W - 120, 16, max_lines=2)
+    stand = "Hormuz risk rises but Brent falls 2.5% - November crosses 2°C heat mark - Kyiv mall strike kills four as Germany summons envoy"
+    y = draw_wrapped(d, 60, 88, stand, font(SERIF_B, 12), RED, W - 120, 16, max_lines=2)
     # timeline
     d.rectangle([M, 118, W - M, 142], fill=NAVY)
-    tl = ("UTC THURSDAY: 05:38 Nepal declares 3,915 dead  -  c.06:00 Kyiv mall hit  -  09:48 Hormuz claim  -  "
-          "10:00 Sensex -0.31%  -  c.11:00 Quota bills pass  -  14:00 Chess Game 8  -  Thu US Senate: Huang")
+    tl = "UTC THURSDAY: 02:21 Queensland M5.3  -  05:38 Nepal declares 3,915 dead  -  c.06:00 Kyiv mall hit  -  14:00 Chess Game 8 drawn  -  20:14 Clipper flyby  -  Thu US close: Nasdaq +0.34%"
     d.text((M + 6, 125), tl, font=font(SANS_B, 8), fill=(255, 255, 255))
     # by the numbers
-    nums = [("$95.53", "Brent Thu 02:05 GMT"), ("918", "drones Russia says downed"),
+    nums = [("$92.94", "Brent Thu close"), ("+2.05°C", "November vs pre-industrial"),
             ("5,366", "Nepal flood toll"), ("850", "Lok Sabha max seats"),
-            ("4.5-2.5", "chess halfway score"), ("$56,344", "Bitcoin Thu")]
+            ("5-3", "chess after Game 8"), ("$52,000", "Bitcoin Thu, -12%")]
     d.rectangle([M, 146, W - M, 188], fill=(255, 255, 255), outline=NAVY, width=1)
     d.text((M + 6, 149), "BY THE NUMBERS", font=font(SANS_B, 8), fill=RED)
     cw = (W - 2 * M) / 6
@@ -507,13 +560,13 @@ def main():
     # larges
     lw = (W - 2 * M - 12) / 3
     for i in range(3):
-        draw_feature(d, i, M + i * (lw + 6), 192, lw, 210, large=True)
-    # mediums: 2 rows of 5
+        draw_feature(d, i, M + i * (lw + 6), 192, lw, 194, large=True)
+    # mediums: 2 rows of 5 (taller boxes so 3-line headlines keep both detail lines)
     mw = (W - 2 * M - 24) / 5
     for r in range(2):
         for c in range(5):
             idx = 3 + r * 5 + c
-            draw_feature(d, idx, M + c * (mw + 6), 408 + r * 150, mw, 144, large=False)
+            draw_feature(d, idx, M + c * (mw + 6), 392 + r * 160, mw, 154, large=False)
     # map + date check
     draw_map(d, M, 710, 610, 96)
     dx = M + 616
@@ -521,13 +574,13 @@ def main():
     d.text((dx + 8, 714), "DATE CHECK - NOT THURSDAY'S NEWS", font=font(SANS_B, 9), fill=RED)
     checks = [
         "Buffett died Tue Dec 1, 96 - Thu tributes are not the event",
-        "Huang House Tue Dec 1; Teter Wed Dec 2 - Senate Thu counts",
-        "Epstein $35m approval Wed Dec 2",
-        "LNG Glasgow strike Wed Dec 2 - context in story 1 only",
+        "Huang House Tue, Teter Wed - Senate Thu counts",
+        "NSA warning Wed Dec 2 - Thu market reaction counts",
+        "Epstein Act II Senate Wed; SCOTUS AR-15 Wed - not Thu",
+        "LNG Glasgow strike Wed - JMIC naming Thu counts",
         "Kyiv Wed strikes, 24+ killed - context in story 3 only",
-        "UAE Quad exit Wed Dec 2 - Sudan welcome Thu counts",
-        "IRIB Abqaiq claim Dec 2 - Saudi unconfirmed, CLAIM only",
-        "Press 13:50Z: US Thu evening still to come",
+        "China mineral pause Nov 24 to Jan 27 - not Dec 3",
+        "Dec 4 jobs, RBI, chess Game 9 - not Dec 3 news",
     ]
     cy = 728
     for ch in checks:
@@ -550,8 +603,7 @@ def main():
     foot1 = ("CONFIDENCE: OFFICIAL = authority's own word/count  -  CONFIRMED = 2+ outlets  -  "
              "REPORTED = one outlet/monitor  -  CLAIM = one side's word, unverified")
     d.text((M, 978), foot1, font=font(SANS_B, 8), fill=(255, 255, 255))
-    foot2 = ("Times UTC - drawings made in code - press time 13:50Z Thu 3 Dec 2026 "
-             "(US Thursday evening still to come) - every story dated Thu 3 Dec or labelled Wed context")
+    foot2 = "Times UTC unless labelled - drawings made in code - press time Fri 4 Dec 2026 - complete Thursday 3 Dec in every time zone"
     d.text((M, 992), foot2, font=font(SANS, 8), fill=(255, 220, 120))
     foot3 = "Sources named in each story. Claims stay claims: Hormuz tanker and Russian drone counts are badged, never stated as fact."
     d.text((M, 1006), foot3, font=font(SANS, 8), fill=(255, 255, 255))
